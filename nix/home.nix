@@ -40,6 +40,7 @@
       tree = "lsd -l --group-directories-first --tree --depth=2";
       drs = "sudo darwin-rebuild switch --flake ~/.config#${if desktop then "laptop" else "server"}";
       dru = "git -C ~/.config pull --ff-only && sudo -H darwin-rebuild switch --flake ~/.config#${if desktop then "laptop" else "server"}";
+      icat = if desktop then "kitten icat" else "${pkgs.kitty.kitten}/bin/kitten icat";
     };
     initContent = lib.mkAfter ((lib.optionalString (!desktop) ''
       # SSH forwards TERM but may omit Kitty's truecolor capability.

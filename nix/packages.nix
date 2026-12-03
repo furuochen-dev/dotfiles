@@ -47,6 +47,7 @@ with pkgs;
   iina
 ]
 ++ lib.optionals (!desktop) [
+  kitty.kitten
   (stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "codex";
     version = "0.172.0";

@@ -26,4 +26,8 @@ if [[ ! -r ${ZSH_VI_MODE:-} ]]; then
 fi
 source "$ZSH_VI_MODE"
 
+if [[ $TERM == xterm-kitty && -n ${KITTY_WINDOW_ID:-} ]] && (( $+commands[kitten] )); then
+	alias ssh='kitten ssh'
+fi
+
 eval "$(starship init zsh)"
