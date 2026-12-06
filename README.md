@@ -14,6 +14,10 @@
 
 Setup uses Lix's default of enabling flakes and may prompt for an administrator password.
 
+### Server software installed separately
+
+- Xcode, installed at `/Applications/Xcode.app`.
+
 # Update
 
 Run this in Zsh on either Mac to pull and apply updates:
