@@ -24,6 +24,7 @@ with pkgs;
   coreutils
   iperf3
   ffmpeg
+  mpv
   zoxide
 ]
 ++ lib.optionals desktop [
@@ -47,6 +48,7 @@ with pkgs;
   iina
 ]
 ++ lib.optionals (!desktop) [
+  glow
   kitty.kitten
   (stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "codex";
