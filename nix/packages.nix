@@ -1,5 +1,26 @@
 { desktop, pkgs }:
 with pkgs;
+let
+  lua = neovim-unwrapped.lua;
+  cppjieba = stdenvNoCC.mkDerivation (finalAttrs: {
+    pname = "cppjieba";
+    version = "5.6.7";
+    src = fetchurl {
+      url = "https://github.com/neo451/jieba.nvim/releases/download/${finalAttrs.version}/cppjieba-${finalAttrs.version}-1.macosx-aarch64.rock";
+      hash = "sha256-/R0pnX5Gd2mUPZZQgsWeX6n7ajhr+lm3q6hVQEJvtBk=";
+    };
+    nativeBuildInputs = [ unzip ];
+    dontUnpack = true;
+    dontFixup = true;
+    installPhase = ''
+      runHook preInstall
+      mkdir -p "$out"
+      unzip -q "$src" 'lib/*' 'conf/*' -d "$out"
+      runHook postInstall
+    '';
+    meta.platforms = [ "aarch64-darwin" ];
+  });
+in
 [
   # Search: https://search.nixos.org/packages
   (neovim.override {
@@ -8,7 +29,15 @@ with pkgs;
       "--prefix"
       "LUA_CPATH"
       ";"
-      "${neovim-unwrapped.lua.pkgs.luautf8}/lib/lua/${neovim-unwrapped.lua.luaversion}/?.so;;"
+      "${lua.pkgs.luautf8}/lib/lua/${lua.luaversion}/?.so;;"
+    ] ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-darwin") [
+      "--prefix"
+      "LUA_CPATH"
+      ";"
+      "${cppjieba}/lib/?.so"
+      "--set"
+      "NVIM_CPPJIEBA_DICT"
+      "${cppjieba}/conf"
     ];
   })
   starship
