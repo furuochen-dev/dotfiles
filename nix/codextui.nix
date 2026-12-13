@@ -1,0 +1,33 @@
+{ pkgs, desktop }:
+let
+  version = "0.1.0";
+  asset = "codextui-darwin-arm64.tar.gz";
+  sha256 = "f731df858dfb4b50de91c1f7b2893f8ea4b385b7e22fb7f03f6ff20d34722dcb";
+in
+assert pkgs.stdenv.hostPlatform.system == "aarch64-darwin";
+# Private assets need the user's gh login, unavailable in the Nix sandbox.
+pkgs.writeShellScriptBin "codextui" ''
+  set -euo pipefail
+  cache="''${XDG_CACHE_HOME:-$HOME/.cache}/codextui/releases/${version}-${sha256}"
+  if [[ ! -x "$cache/codextui" ]]; then
+    mkdir -p "$cache"
+    tmp=$(${pkgs.coreutils}/bin/mktemp -d "$cache/.download.XXXXXXXX")
+    trap 'rm -rf "$tmp"' EXIT
+    if ! ${pkgs.gh}/bin/gh release download v${version} \
+      --repo github.com/furuochen-dev/codextui --pattern '${asset}' --dir "$tmp"; then
+      echo 'Codextui download failed. Check gh auth status and access to furuochen-dev/codextui.' >&2
+      exit 1
+    fi
+    (cd "$tmp" && echo '${sha256}  ${asset}' | ${pkgs.coreutils}/bin/sha256sum -c --status) || {
+      echo 'Codextui SHA256 mismatch. Refusing to install.' >&2
+      exit 1
+    }
+    /usr/bin/tar -xzf "$tmp/${asset}" -C "$tmp" codextui
+    test -x "$tmp/codextui"
+    mv -f "$tmp/codextui" "$cache/codextui"
+    rm -rf "$tmp"
+    trap - EXIT
+  fi
+  export CODEXTUI_TRANSPORT=${if desktop then "stdio" else "unix"}
+  exec "$cache/codextui" "$@"
+''

@@ -16,6 +16,7 @@ with pkgs;
   fd
   ripgrep
   gh
+  (import ./codextui.nix { inherit pkgs desktop; })
   git
   curl
   fastfetch
