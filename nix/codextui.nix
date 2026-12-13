@@ -28,6 +28,14 @@ pkgs.writeShellScriptBin "codextui" ''
     rm -rf "$tmp"
     trap - EXIT
   fi
-  export CODEXTUI_TRANSPORT=${if desktop then "stdio" else "unix"}
+  export CODEXTUI_TRANSPORT="''${CODEXTUI_TRANSPORT:-${if desktop then "auto" else "unix"}}"
+  if [[ "$CODEXTUI_TRANSPORT" == auto ]]; then
+    socket="''${CODEX_HOME:-$HOME/.codex}/app-server-control/app-server-control.sock"
+    if [[ -S "$socket" ]] && ${pkgs.coreutils}/bin/timeout 2 codex app-server daemon version >/dev/null 2>&1; then
+      export CODEXTUI_TRANSPORT=unix
+    else
+      export CODEXTUI_TRANSPORT=stdio
+    fi
+  fi
   exec "$cache/codextui" "$@"
 ''

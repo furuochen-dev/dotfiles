@@ -36,8 +36,11 @@ The first launch of each pinned build downloads the GitHub Release and checks
 its SHA256 before caching it under `$XDG_CACHE_HOME/codextui/releases`
 (default `~/.cache/codextui/releases`). Subsequent launches skip the download.
 
-The laptop launches its own local Codex over stdio. The server connects to
-its local Unix socket. Both use `codextui/init.lua`. To test the connection,
+The laptop reuses a running local Codex daemon to share sessions. If no
+daemon responds, it launches a private stdio process. The server uses its
+local Unix socket. To force a mode, run `CODEXTUI_TRANSPORT=stdio codextui`
+or `CODEXTUI_TRANSPORT=unix codextui`. A session held by a separate writer
+must be released in that client before another server can resume it. Both use `codextui/init.lua`. To test the connection,
 run `codextui --check-connection`. If a manual install takes precedence,
 check `type -a codextui` and move the old launcher out of the way.
 
