@@ -64,6 +64,20 @@ return {
       vim.notify("jieba-lua failed: " .. tostring(mod), vim.log.levels.WARN)
       return
     end
+    local dict = vim.env.NVIM_CPPJIEBA_DICT
+    if dict then
+      local Motion = require("wordmotion.jieba").Motion
+      mod.motion = Motion({
+        jieba = require("cppjieba").Jieba(
+          dict .. "/jieba.dict.utf8",
+          dict .. "/hmm_model.utf8",
+          "/dev/null",
+          dict .. "/idf.utf8",
+          dict .. "/stop_words.utf8"
+        ),
+      })
+    end
+
     mod.init()
     mod.set_keymaps()
   end,
