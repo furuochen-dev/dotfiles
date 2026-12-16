@@ -22,8 +22,8 @@ if ! command -v nix >/dev/null 2>&1; then
     fi
 fi
 
-# Homebrew is still used for GUI casks (QQ, Cursor, AeroSpace, ...)
-if [[ "$target" == laptop ]] && ! command -v brew >/dev/null 2>&1; then
+# Both profiles use Homebrew for GUI casks.
+if [[ ! -x /opt/homebrew/bin/brew ]] && ! command -v brew >/dev/null 2>&1; then
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     if [[ -x /opt/homebrew/bin/brew ]]; then
         eval "$(/opt/homebrew/bin/brew shellenv)"

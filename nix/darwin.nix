@@ -9,6 +9,18 @@
 {
   imports = lib.optionals desktop [ ./homebrew.nix ];
 
+  homebrew = lib.mkIf (!desktop) {
+    enable = true;
+    enableZshIntegration = false;
+    onActivation.cleanup = "none";
+    casks = [
+      {
+        name = "saffsanity/sill/sill";
+        trusted = true;
+      }
+    ];
+  };
+
   nixpkgs.hostPlatform = "aarch64-darwin";
   nixpkgs.config.allowUnfree = true;
 
