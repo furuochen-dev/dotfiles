@@ -28,6 +28,12 @@ dru
 
 Use `drs` to apply local changes.
 
+## Yazi
+
+Launch Yazi with `y` in Zsh. Press `q` to exit and change the shell's working
+directory to the folder you were browsing. Press `Q` to exit without changing
+the shell's directory.
+
 ## Codextui
 
 Both Apple Silicon profiles install the `codextui` launcher. Run `gh auth login`

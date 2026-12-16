@@ -1,9 +1,15 @@
 function y() {
-	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
-	yazi "$@" --cwd-file="$tmp"
-	IFS= read -r -d '' cwd < "$tmp"
-	[ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
-	rm -f -- "$tmp"
+	local tmp cwd
+	tmp=$(mktemp -t yazi-cwd.XXXXXX) || return
+	{
+		command yazi "$@" --cwd-file="$tmp" || return
+		IFS= read -r -d '' cwd < "$tmp" || true
+		if [[ -n $cwd && $cwd != $PWD ]]; then
+			builtin cd -- "$cwd"
+		fi
+	} always {
+		rm -f -- "$tmp"
+	}
 }
 
 # rustup from the official installer, if present
