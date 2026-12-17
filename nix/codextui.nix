@@ -1,8 +1,8 @@
 { pkgs, desktop }:
 let
-  version = "0.1.0";
+  version = "0.1.1";
   asset = "codextui-darwin-arm64.tar.gz";
-  sha256 = "f731df858dfb4b50de91c1f7b2893f8ea4b385b7e22fb7f03f6ff20d34722dcb";
+  sha256 = "58a23b9ad2ee7ed4ce6a70dcbfb5cf75d3ebfc0496192f29ee0ecea4ec956ec2";
 in
 assert pkgs.stdenv.hostPlatform.system == "aarch64-darwin";
 # Private assets need the user's gh login, unavailable in the Nix sandbox.

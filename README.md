@@ -38,6 +38,8 @@ the shell's directory.
 
 Both Apple Silicon profiles install the `codextui` launcher. Run `gh auth login`
 once with access to the private Codextui repository, then run `codextui`.
+Run `codextui` to resume the last conversation or `codextui new` to start
+a new one in the current directory.
 The first launch of each pinned build downloads the GitHub Release and checks
 its SHA256 before caching it under `$XDG_CACHE_HOME/codextui/releases`
 (default `~/.cache/codextui/releases`). Subsequent launches skip the download.
